@@ -14,14 +14,26 @@ public class BankAccount {
 
     // Method
     public void deposit(double amount) {
-        balance += amount;// ฝากเงิน
+        balance += amount;// ฝากเงิน + = ยอด
     }
 
     public void withdraw(double amount) { // ถอนเงิน
-
+        if (balance >= amount) { // เช็คว่ายอดเงินในบัญชี มากกว่าหรือเท่ากับจำนวนที่จะถอน
+            balance -= amount; // ถ้าพอจะหักเงินออก
+        } else {
+            System.out.println("ยอดเงินไม่เพียงพอ");
+        }
     }
 
-    public void getBalance() {
-        return  balance // เรียกกลับไปหา balance จะได้รู้ยอดเงิน
+    public double getBalance() {
+        return balance; // return ยอดเงิน
+    }
+
+    public String getAccountName() {
+        return accountName; // return แสดงชื่อ
+    }
+
+    public String getAccountId() {
+        return accountId; // return เลขที่บัญชี
     }
 }
